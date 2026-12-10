@@ -151,10 +151,11 @@
     font-size:11.5px;font-weight:800;color:var(--muted);
     padding-bottom:6px;border-bottom:1px solid var(--line);
   }
-  .mini-lines{list-style:none;margin:0;padding:0;max-height:126px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .mini-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;font-size:12.5px;color:#12211c}
-  .mini-line .mn{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:56%}
-  .mini-line .mq{font-size:11.5px;color:var(--muted);font-weight:700;flex:none}
+  .mini-lines{list-style:none;margin:0;padding:0;max-height:140px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .mini-line{padding:6px 0;font-size:12.5px;color:#12211c}
+  .mini-line .mn{display:block;font-weight:700;line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .mini-line .mq{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+  .mini-line+.mini-line{border-top:1px dashed var(--line)}
   .mini-foot{
     display:flex;align-items:baseline;justify-content:space-between;gap:10px;
     padding-top:7px;border-top:1px solid var(--line);font-size:12.5px;
@@ -362,7 +363,7 @@
       <span class="mt">الإجمالي</span>
       <span class="mv"><span id="miniTotal">0</span> جنيه</span>
     </div>
-    <span class="mini-tip">دوس على السلة تشوف الطلب وتكمله</span>
+    <span class="mini-tip">دوس هنا تكمل الطلب</span>
   </div>
   <button class="cart-fab" type="button" id="cartFab" aria-haspopup="dialog" aria-controls="cartSheet">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
