@@ -69,7 +69,7 @@
 
   /* products */
   .grid{display:grid;grid-template-columns:1fr;gap:18px}
-  @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:700px){.grid{grid-template-columns:1fr;max-width:440px;margin-inline:auto}}
   .card{
     background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
     box-shadow:0 6px 20px rgba(11,74,58,.06);
@@ -149,7 +149,7 @@
 
       <article class="card">
         <a class="shot" href="images/product-1.jpg" aria-label="طقم العناية بالقدم والأظافر من أليز">
-          <img src="images/product-1.jpg" alt="طقم العناية بالقدم والأظافر من أليز" width="700" height="700" loading="eager">
+          <img src="images/product-1.jpg" alt="طقم العناية بالقدم والأظافر من أليز" width="640" height="640" loading="eager">
           <span class="badge">جديد</span>
         </a>
         <div class="body">
@@ -163,21 +163,6 @@
         </div>
       </article>
 
-      <article class="card">
-        <a class="shot" href="images/product-2.jpg" aria-label="خلاط يدوي Arion 900 وات">
-          <img src="images/product-2.jpg" alt="خلاط يدوي Arion 900 وات" width="700" height="700" loading="lazy">
-          <span class="badge">جديد</span>
-        </a>
-        <div class="body">
-          <h3>خلاط يدوي Arion ٩٠٠ وات — موديل <span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">AR-1-IN-1</span></h3>
-          <p class="desc">خلاط يدوي بقوة ٩٠٠ وات، جسم ستانلس ستيل.</p>
-          <div class="price-row">
-            <span class="price">1,400</span>
-            <span class="cur">جنيه</span>
-          </div>
-          <a class="btn btn-main" href="#order">اطلب دلوقتي</a>
-        </div>
-      </article>
 
     </div>
 
