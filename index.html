@@ -131,10 +131,45 @@
   footer .tag{font-size:12.5px;color:var(--muted);margin-top:2px}
   footer .note{font-size:11.5px;color:var(--muted);opacity:.8;margin-top:12px}
 
+  /* floating cart dock: mini list + button */
+  .cart-dock{
+    position:fixed;z-index:40;
+    inset-inline-end:14px;bottom:14px;
+    display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+    max-width:calc(100vw - 28px);
+  }
+  .mini-cart{
+    width:min(270px,calc(100vw - 28px));
+    background:#fff;border:1px solid var(--line);
+    border-radius:16px;box-shadow:0 12px 26px rgba(11,74,58,.18);
+    padding:9px 12px 10px;cursor:pointer;
+    animation:miniIn .2s ease;
+  }
+  .mini-cart[hidden]{display:none}
+  .mini-head{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:11.5px;font-weight:800;color:var(--muted);
+    padding-bottom:6px;border-bottom:1px solid var(--line);
+  }
+  .mini-lines{list-style:none;margin:0;padding:0;max-height:126px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .mini-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;font-size:12.5px;color:#12211c}
+  .mini-line .mn{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:56%}
+  .mini-line .mq{font-size:11.5px;color:var(--muted);font-weight:700;flex:none}
+  .mini-foot{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding-top:7px;border-top:1px solid var(--line);font-size:12.5px;
+  }
+  .mini-foot .mt{color:var(--muted);font-weight:700}
+  .mini-foot .mv{font-weight:800;color:var(--emerald);font-size:13.5px}
+  .mini-tip{display:block;text-align:center;font-size:10.5px;color:var(--muted);margin-top:6px;opacity:.85}
+  .mini-cart.flash{animation:flash .7s ease}
+  @keyframes miniIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes flash{0%,100%{box-shadow:0 12px 26px rgba(11,74,58,.18)}35%{box-shadow:0 12px 28px rgba(191,155,74,.7)}}
+  @keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.35)}}
+  .cart-fab .badge-count.bump{animation:bump .45s ease}
+
   /* floating cart button */
   .cart-fab{
-    position:fixed;z-index:40;
-    inset-inline-end:18px;bottom:18px;
     display:flex;align-items:center;gap:10px;
     background:var(--emerald);color:#fff;
     border:0;border-radius:999px;
@@ -315,16 +350,30 @@
   </div>
 </footer>
 
-<!-- floating cart button -->
-<button class="cart-fab" type="button" id="cartFab" aria-haspopup="dialog" aria-controls="cartSheet">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/>
-    <circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none"/>
-    <path d="M2.5 3.5h2.2l2.5 11.2h11.1l2.2-8.2H6.4"/>
-  </svg>
-  <span>السلة</span>
-  <span class="badge-count" id="cartCount" data-empty="true">0</span>
-</button>
+<!-- floating cart dock -->
+<div class="cart-dock">
+  <div class="mini-cart" id="miniCart" role="button" tabindex="0" aria-label="افتح سلة الطلب" hidden>
+    <div class="mini-head">
+      <span>في السلة</span>
+      <span id="miniCount">0</span>
+    </div>
+    <ul class="mini-lines" id="miniLines"></ul>
+    <div class="mini-foot">
+      <span class="mt">الإجمالي</span>
+      <span class="mv"><span id="miniTotal">0</span> جنيه</span>
+    </div>
+    <span class="mini-tip">دوس على السلة تشوف الطلب وتكمله</span>
+  </div>
+  <button class="cart-fab" type="button" id="cartFab" aria-haspopup="dialog" aria-controls="cartSheet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+      <circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+      <path d="M2.5 3.5h2.2l2.5 11.2h11.1l2.2-8.2H6.4"/>
+    </svg>
+    <span>السلة</span>
+    <span class="badge-count" id="cartCount" data-empty="true">0</span>
+  </button>
+</div>
 
 <!-- cart sheet -->
 <div class="sheet-wrap" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
@@ -404,6 +453,10 @@
     minus: document.getElementById("minus"),
     add: document.getElementById("addToCart"),
     fab: document.getElementById("cartFab"),
+    mini: document.getElementById("miniCart"),
+    miniCount: document.getElementById("miniCount"),
+    miniLines: document.getElementById("miniLines"),
+    miniTotal: document.getElementById("miniTotal"),
     cartSheet: document.getElementById("cartSheet"),
     cartClose: document.getElementById("cartClose"),
     empty: document.getElementById("cartEmpty"),
@@ -517,6 +570,49 @@
     el.total.hidden = !has;
     el.totalAmt.textContent = String(cartTotal());
     el.checkoutBtn.disabled = !has;
+
+    renderMini();
+  }
+
+  function countLabel(n){
+    if (n === 1) return "قطعة واحدة";
+    if (n === 2) return "قطعتين";
+    if (n <= 10) return n + " قطع";
+    return n + " قطعة";
+  }
+
+  function renderMini(){
+    if (!cart.length){
+      el.mini.hidden = true;
+      el.miniLines.innerHTML = "";
+      return;
+    }
+    el.mini.hidden = false;
+    el.miniCount.textContent = countLabel(cartCount());
+    el.miniLines.innerHTML = "";
+    cart.forEach(function(it){
+      var p = PRODUCTS[it.id];
+      var li = document.createElement("li");
+      li.className = "mini-line";
+      var nm = document.createElement("span");
+      nm.className = "mn";
+      nm.textContent = p.name;
+      var q = document.createElement("span");
+      q.className = "mq";
+      q.textContent = it.qty + " × " + p.price + " = " + (p.price * it.qty) + " جنيه";
+      li.appendChild(nm);
+      li.appendChild(q);
+      el.miniLines.appendChild(li);
+    });
+    el.miniTotal.textContent = String(cartTotal());
+  }
+
+  function flashMini(){
+    el.count.classList.remove("bump");
+    el.mini.classList.remove("flash");
+    void el.mini.offsetWidth;
+    el.count.classList.add("bump");
+    el.mini.classList.add("flash");
   }
 
   function changeQty(id, delta){
@@ -561,7 +657,7 @@
     el.pickQty.textContent = "1";
     saveCart();
     render();
-    openSheet(el.cartSheet);
+    flashMini();
   }
 
   function showMsg(kind, text){
@@ -593,6 +689,10 @@
 
   el.add.addEventListener("click", addToCart);
   el.fab.addEventListener("click", function(){ openSheet(el.cartSheet); });
+  el.mini.addEventListener("click", function(){ openSheet(el.cartSheet); });
+  el.mini.addEventListener("keydown", function(ev){
+    if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); openSheet(el.cartSheet); }
+  });
   el.cartClose.addEventListener("click", function(){ closeSheet(el.cartSheet); });
 
   el.checkoutBtn.addEventListener("click", function(){
