@@ -129,17 +129,17 @@
   .cart h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--emerald)}
   .cart .empty{margin:6px 0 0;font-size:14px;color:var(--muted)}
   .lines{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
-  .line{
+  .cline{
     display:flex;flex-direction:column;gap:10px;
     padding:14px 0;border-top:1px solid var(--line);
   }
-  .line .nm{font-size:14.5px;font-weight:700;line-height:1.5}
-  .line .unit{font-size:12.5px;color:var(--muted)}
-  .line .side{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
-  .line .qty{background:#fff}
-  .line .qty button{width:36px;height:38px;font-size:18px}
-  .line .sum{font-size:14px;font-weight:800;color:var(--emerald);white-space:nowrap}
-  .line .rm{
+  .cline .nm{font-size:14.5px;font-weight:700;line-height:1.5}
+  .cline .unit{font-size:12.5px;color:var(--muted)}
+  .cline .side{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+  .cline .qty{background:#fff}
+  .cline .qty button{width:36px;height:38px;font-size:18px}
+  .cline .sum{font-size:14px;font-weight:800;color:var(--emerald);white-space:nowrap}
+  .cline .rm{
     border:0;background:transparent;color:var(--danger);font-size:12.5px;
     cursor:pointer;font-family:inherit;padding:4px 2px;text-decoration:underline;
   }
@@ -378,7 +378,7 @@
     cart.forEach(function(it){
       var p = PRODUCTS[it.id];
       var li = document.createElement("li");
-      li.className = "line";
+      li.className = "cline";
 
       var left = document.createElement("div");
       var nm = document.createElement("div");
