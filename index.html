@@ -36,6 +36,7 @@
     line-height:1.7;
     -webkit-font-smoothing:antialiased;
   }
+  body.locked{overflow:hidden}
   a{color:inherit}
   .wrap{max-width:760px;margin:0 auto;padding:0 18px}
 
@@ -49,15 +50,6 @@
   .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
   .brand .mark{font-size:26px;font-weight:800;letter-spacing:1px;color:var(--gold)}
   .brand .sub{font-size:12px;color:rgba(255,255,255,.72);letter-spacing:2px}
-  .top .mini{
-    font-size:13px;text-decoration:none;color:#0b4a3a;background:var(--gold);
-    padding:7px 14px;border-radius:999px;font-weight:700;white-space:nowrap;
-    display:inline-flex;align-items:center;gap:7px;
-  }
-  .top .mini .count{
-    background:#0b4a3a;color:var(--gold);border-radius:999px;min-width:20px;height:20px;
-    display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0 5px;
-  }
 
   /* hero */
   .hero{
@@ -72,7 +64,7 @@
   /* section head */
   .sec-head{display:flex;align-items:center;gap:12px;margin:30px 0 16px}
   .sec-head h2{margin:0;font-size:19px;font-weight:800;color:var(--emerald)}
-  .sec-head .line{flex:1;height:1px;background:var(--line)}
+  .sec-head .divider{flex:1;height:1px;background:var(--line)}
 
   /* products */
   .grid{display:grid;grid-template-columns:1fr;gap:18px}
@@ -107,10 +99,10 @@
   .btn-gold{background:var(--gold);color:#0b2e25}
   .btn:disabled{opacity:.55;cursor:not-allowed}
 
-  /* qty picker */
+  /* qty picker on the product card */
   .buy-row{display:flex;align-items:center;gap:10px;margin-top:12px}
   .qty{
-    display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:12px;
+    display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;
     background:var(--cream);overflow:hidden;flex:none;
   }
   .qty button{
@@ -121,18 +113,85 @@
   .qty .val{min-width:34px;text-align:center;font-weight:700;font-size:15px}
   .buy-row .btn{flex:1}
 
-  /* cart */
-  .cart{
-    margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:20px;
-    padding:18px 16px;box-shadow:0 6px 20px rgba(11,74,58,.06);
+  /* social */
+  .social{
+    margin:34px 0 0;background:var(--emerald);color:#fff;border-radius:20px;
+    padding:24px 18px;text-align:center;
   }
-  .cart h2{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--emerald)}
-  .cart .empty{margin:6px 0 0;font-size:14px;color:var(--muted)}
-  .lines{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
-  .cline{
-    display:flex;flex-direction:column;gap:10px;
-    padding:14px 0;border-top:1px solid var(--line);
+  .social h2{margin:0 0 6px;font-size:19px;font-weight:800;color:#fff}
+  .social p{margin:0 auto 18px;font-size:14px;color:rgba(255,255,255,.8);max-width:34ch}
+  .social-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:420px){.social-btns{grid-template-columns:1fr}}
+  .social-btns .btn{display:flex;align-items:center;justify-content:center;gap:8px}
+  .social-btns svg{width:18px;height:18px;flex:none}
+
+  /* footer */
+  footer{margin-top:34px;padding:26px 0 96px;border-top:1px solid var(--line);text-align:center}
+  footer .mark{font-size:20px;font-weight:800;color:var(--emerald)}
+  footer .tag{font-size:12.5px;color:var(--muted);margin-top:2px}
+  footer .note{font-size:11.5px;color:var(--muted);opacity:.8;margin-top:12px}
+
+  /* floating cart button */
+  .cart-fab{
+    position:fixed;z-index:40;
+    inset-inline-end:18px;bottom:18px;
+    display:flex;align-items:center;gap:10px;
+    background:var(--emerald);color:#fff;
+    border:0;border-radius:999px;
+    padding:13px 18px;
+    font-family:inherit;font-size:15px;font-weight:700;
+    box-shadow:0 10px 24px rgba(11,74,58,.28);
+    cursor:pointer;
   }
+  .cart-fab svg{width:22px;height:22px;flex:none}
+  .cart-fab .badge-count{
+    background:var(--gold);color:#0b2e25;border-radius:999px;
+    min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:800;padding:0 6px;
+  }
+  .cart-fab .badge-count[data-empty="true"]{display:none}
+  .cart-fab:active{background:var(--emerald-2)}
+
+  /* overlays */
+  .sheet-wrap{
+    position:fixed;inset:0;z-index:60;
+    display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(9,32,26,.5);
+    opacity:0;pointer-events:none;transition:opacity .18s ease;
+  }
+  .sheet-wrap.open{opacity:1;pointer-events:auto}
+  .sheet{
+    width:100%;max-width:520px;max-height:88vh;
+    background:var(--cream);
+    border-radius:20px 20px 0 0;
+    box-shadow:0 -8px 30px rgba(9,32,26,.3);
+    display:flex;flex-direction:column;
+    transform:translateY(14px);transition:transform .2s ease;
+  }
+  .sheet-wrap.open .sheet{transform:translateY(0)}
+  @media(min-width:640px){
+    .sheet-wrap{align-items:center}
+    .sheet{border-radius:20px;max-height:84vh}
+  }
+  .sheet-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 18px 12px;border-bottom:1px solid var(--line);
+    background:#fff;border-radius:20px 20px 0 0;
+  }
+  .sheet-head h2{margin:0;font-size:18px;font-weight:800;color:var(--emerald)}
+  .sheet-close{
+    border:0;background:transparent;color:var(--muted);font-size:24px;line-height:1;
+    cursor:pointer;font-family:inherit;padding:2px 6px;border-radius:10px;
+  }
+  .sheet-close:active{background:var(--cream-2)}
+  .sheet-body{padding:6px 18px 4px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .sheet-foot{padding:12px 18px 18px;background:#fff;border-top:1px solid var(--line)}
+
+  /* cart lines inside the sheet */
+  .empty{margin:16px 0 10px;font-size:14.5px;color:var(--muted);text-align:center}
+  .lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .cline{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .cline:last-child{border-bottom:0}
   .cline .nm{font-size:14.5px;font-weight:700;line-height:1.5}
   .cline .unit{font-size:12.5px;color:var(--muted)}
   .cline .side{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
@@ -145,55 +204,37 @@
   }
   .total{
     display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-    margin-top:14px;padding-top:14px;border-top:2px solid var(--emerald);
+    padding:6px 0 12px;
   }
   .total .lbl{font-size:15px;font-weight:700}
   .total .amt{font-size:24px;font-weight:800;color:var(--emerald)}
 
-  /* order form */
-  .order{
-    margin:26px 0 0;background:#fff;border:1px solid var(--line);border-radius:20px;
-    padding:22px 18px;box-shadow:0 6px 20px rgba(11,74,58,.06);
-  }
-  .order h2{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--emerald)}
-  .order .hint{margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+  /* checkout form */
+  .hint{margin:14px 0 4px;font-size:13.5px;color:var(--muted)}
   .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
   .field label{font-size:13.5px;font-weight:700;color:var(--emerald)}
   .field .opt{font-weight:400;color:var(--muted);font-size:12.5px}
   .field input,.field textarea{
-    font-family:inherit;font-size:15px;color:var(--ink);background:var(--cream);
+    font-family:inherit;font-size:15px;color:var(--ink);background:#fff;
     border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;
   }
-  .field textarea{min-height:88px;resize:vertical}
-  .field input:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;background:#fff}
-  .order .btn-main{width:100%;margin-top:4px;font-size:16px;padding:15px 16px}
+  .field textarea{min-height:82px;resize:vertical}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .sheet-foot .btn{width:100%;font-size:16px;padding:15px 16px}
+  .back-link{
+    border:0;background:transparent;color:var(--muted);font-family:inherit;
+    font-size:13.5px;font-weight:600;cursor:pointer;padding:10px 0 0;display:block;
+    margin-inline:auto;
+  }
 
   /* messages */
   .msg{
-    display:none;margin-top:14px;border-radius:14px;padding:14px 16px;font-size:14.5px;
+    display:none;margin-top:12px;border-radius:14px;padding:14px 16px;font-size:14.5px;
     font-weight:600;line-height:1.6;
   }
   .msg.show{display:block}
   .msg.ok{background:#e7f4ec;border:1px solid #9ed3b4;color:#14563a}
   .msg.err{background:#fbeaea;border:1px solid #e2b0b0;color:var(--danger)}
-
-  /* social */
-  .social{
-    margin:26px 0 0;background:var(--emerald);color:#fff;border-radius:20px;
-    padding:24px 18px;text-align:center;
-  }
-  .social h2{margin:0 0 6px;font-size:19px;font-weight:800;color:#fff}
-  .social p{margin:0 auto 18px;font-size:14px;color:rgba(255,255,255,.8);max-width:34ch}
-  .social-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:420px){.social-btns{grid-template-columns:1fr}}
-  .social-btns .btn{display:flex;align-items:center;justify-content:center;gap:8px}
-  .social-btns svg{width:18px;height:18px;flex:none}
-
-  /* footer */
-  footer{margin-top:34px;padding:26px 0 34px;border-top:1px solid var(--line);text-align:center}
-  footer .mark{font-size:20px;font-weight:800;color:var(--emerald)}
-  footer .tag{font-size:12.5px;color:var(--muted);margin-top:2px}
-  footer .note{font-size:11.5px;color:var(--muted);opacity:.8;margin-top:12px}
 </style>
 </head>
 <body>
@@ -204,7 +245,6 @@
       <span class="mark">زمرد</span>
       <span class="sub">ZOMOROD</span>
     </a>
-    <a class="mini" href="#cart">السلة <span class="count" id="cartCount">0</span></a>
   </div>
 </header>
 
@@ -213,14 +253,14 @@
     <div class="wrap">
       <div class="rule"></div>
       <h1>منتجات <span>مختارة</span> للعناية والبيت</h1>
-      <p>بنختار المنتجات واحدة واحدة، ونعرضها هنا بسعرها. ضيف اللي عاجبك للسلة وكمّل طلبك من الصفحة.</p>
+      <p>بنختار المنتجات واحدة واحدة، ونعرضها هنا بسعرها. ضيف اللي عاجبك للسلة وكمّل طلبك في أي وقت.</p>
     </div>
   </section>
 
   <div class="wrap">
     <div class="sec-head">
       <h2>المنتجات</h2>
-      <span class="line"></span>
+      <span class="divider"></span>
     </div>
 
     <div class="grid">
@@ -250,41 +290,6 @@
 
     </div>
 
-    <section class="cart" id="cart" aria-live="polite">
-      <h2>سلة الطلب</h2>
-      <p class="empty" id="cartEmpty">السلة فاضية. ضيف المنتج الأول.</p>
-      <ul class="lines" id="cartLines"></ul>
-      <div class="total" id="cartTotal" hidden>
-        <span class="lbl">الإجمالي</span>
-        <span class="amt"><span id="totalAmt">0</span> جنيه</span>
-      </div>
-    </section>
-
-    <section class="order" id="order">
-      <h2>بيانات الطلب</h2>
-      <p class="hint">اكتب بياناتك، وهنكلمك على الرقم اللي هتكتبه لتأكيد الطلب.</p>
-      <form id="orderForm" novalidate>
-        <div class="field">
-          <label for="fName">الاسم</label>
-          <input id="fName" name="name" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="fPhone">رقم التليفون</label>
-          <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
-        </div>
-        <div class="field">
-          <label for="fAddr">العنوان بالتفصيل</label>
-          <textarea id="fAddr" name="address" autocomplete="street-address" required></textarea>
-        </div>
-        <div class="field">
-          <label for="fNote">ملاحظات <span class="opt">(اختياري)</span></label>
-          <textarea id="fNote" name="note"></textarea>
-        </div>
-        <button class="btn btn-main" type="submit" id="submitBtn">تأكيد الطلب</button>
-        <div class="msg" id="formMsg" role="status"></div>
-      </form>
-    </section>
-
     <section class="social">
       <h2>تابعنا</h2>
       <p>كل جديد بيظهر الأول على قناتنا وتيك توك.</p>
@@ -310,11 +315,78 @@
   </div>
 </footer>
 
+<!-- floating cart button -->
+<button class="cart-fab" type="button" id="cartFab" aria-haspopup="dialog" aria-controls="cartSheet">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+    <circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+    <path d="M2.5 3.5h2.2l2.5 11.2h11.1l2.2-8.2H6.4"/>
+  </svg>
+  <span>السلة</span>
+  <span class="badge-count" id="cartCount" data-empty="true">0</span>
+</button>
+
+<!-- cart sheet -->
+<div class="sheet-wrap" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="sheet" role="document">
+    <div class="sheet-head">
+      <h2 id="cartTitle">سلة الطلب</h2>
+      <button class="sheet-close" type="button" id="cartClose" aria-label="إغلاق السلة">×</button>
+    </div>
+    <div class="sheet-body">
+      <p class="empty" id="cartEmpty">السلة فاضية. ضيف المنتج الأول.</p>
+      <ul class="lines" id="cartLines"></ul>
+    </div>
+    <div class="sheet-foot">
+      <div class="total" id="cartTotal" hidden>
+        <span class="lbl">الإجمالي</span>
+        <span class="amt"><span id="totalAmt">0</span> جنيه</span>
+      </div>
+      <button class="btn btn-main" type="button" id="checkoutBtn">إتمام الطلب</button>
+    </div>
+  </div>
+</div>
+
+<!-- checkout sheet -->
+<div class="sheet-wrap" id="checkoutSheet" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+  <div class="sheet" role="document">
+    <div class="sheet-head">
+      <h2 id="checkoutTitle">بيانات الطلب</h2>
+      <button class="sheet-close" type="button" id="checkoutClose" aria-label="إغلاق">×</button>
+    </div>
+    <div class="sheet-body">
+      <p class="hint">اكتب بياناتك، وهنكلمك على الرقم اللي هتكتبه لتأكيد الطلب.</p>
+      <form id="orderForm" novalidate>
+        <div class="field">
+          <label for="fName">الاسم</label>
+          <input id="fName" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="fPhone">رقم التليفون</label>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label for="fAddr">العنوان بالتفصيل</label>
+          <textarea id="fAddr" name="address" autocomplete="street-address" required></textarea>
+        </div>
+        <div class="field">
+          <label for="fNote">ملاحظات <span class="opt">(اختياري)</span></label>
+          <textarea id="fNote" name="note"></textarea>
+        </div>
+        <div class="msg" id="formMsg" role="status"></div>
+      </form>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-main" type="submit" form="orderForm" id="submitBtn">تأكيد الطلب</button>
+      <button class="back-link" type="button" id="backToCart">رجوع للسلة</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
 
-  // Formspree endpoint for the shop's order form. Empty = form not wired yet.
   var FORM_ENDPOINT = "https://formspree.io/f/xqpbeopk";
   var CART_KEY = "zomorod_cart_v1";
 
@@ -331,10 +403,17 @@
     plus: document.getElementById("plus"),
     minus: document.getElementById("minus"),
     add: document.getElementById("addToCart"),
+    fab: document.getElementById("cartFab"),
+    cartSheet: document.getElementById("cartSheet"),
+    cartClose: document.getElementById("cartClose"),
     empty: document.getElementById("cartEmpty"),
     lines: document.getElementById("cartLines"),
     total: document.getElementById("cartTotal"),
     totalAmt: document.getElementById("totalAmt"),
+    checkoutBtn: document.getElementById("checkoutBtn"),
+    checkoutSheet: document.getElementById("checkoutSheet"),
+    checkoutClose: document.getElementById("checkoutClose"),
+    backToCart: document.getElementById("backToCart"),
     form: document.getElementById("orderForm"),
     submit: document.getElementById("submitBtn"),
     msg: document.getElementById("formMsg")
@@ -372,7 +451,9 @@
   }
 
   function render(){
-    el.count.textContent = String(cartCount());
+    var n = cartCount();
+    el.count.textContent = String(n);
+    el.count.setAttribute("data-empty", n === 0 ? "true" : "false");
 
     el.lines.innerHTML = "";
     cart.forEach(function(it){
@@ -435,6 +516,7 @@
     el.empty.hidden = has;
     el.total.hidden = !has;
     el.totalAmt.textContent = String(cartTotal());
+    el.checkoutBtn.disabled = !has;
   }
 
   function changeQty(id, delta){
@@ -456,6 +538,20 @@
     render();
   }
 
+  function openSheet(node){
+    node.classList.add("open");
+    node.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+  }
+
+  function closeSheet(node){
+    node.classList.remove("open");
+    node.setAttribute("aria-hidden", "true");
+    if (!document.querySelector(".sheet-wrap.open")){
+      document.body.classList.remove("locked");
+    }
+  }
+
   function addToCart(){
     var found = null;
     for (var i = 0; i < cart.length; i++){ if (cart[i].id === "alizz-kit") found = cart[i]; }
@@ -465,8 +561,7 @@
     el.pickQty.textContent = "1";
     saveCart();
     render();
-    showMsg("ok", "المنتج اتضاف للسلة.");
-    document.getElementById("cart").scrollIntoView({ behavior: "smooth", block: "start" });
+    openSheet(el.cartSheet);
   }
 
   function showMsg(kind, text){
@@ -497,6 +592,33 @@
   });
 
   el.add.addEventListener("click", addToCart);
+  el.fab.addEventListener("click", function(){ openSheet(el.cartSheet); });
+  el.cartClose.addEventListener("click", function(){ closeSheet(el.cartSheet); });
+
+  el.checkoutBtn.addEventListener("click", function(){
+    if (cart.length === 0) return;
+    hideMsg();
+    closeSheet(el.cartSheet);
+    openSheet(el.checkoutSheet);
+  });
+
+  el.checkoutClose.addEventListener("click", function(){ closeSheet(el.checkoutSheet); });
+  el.backToCart.addEventListener("click", function(){
+    closeSheet(el.checkoutSheet);
+    openSheet(el.cartSheet);
+  });
+
+  [el.cartSheet, el.checkoutSheet].forEach(function(wrap){
+    wrap.addEventListener("click", function(ev){
+      if (ev.target === wrap) closeSheet(wrap);
+    });
+  });
+
+  document.addEventListener("keydown", function(ev){
+    if (ev.key !== "Escape") return;
+    var open = document.querySelector(".sheet-wrap.open");
+    if (open) closeSheet(open);
+  });
 
   el.form.addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -504,7 +626,6 @@
 
     if (cart.length === 0){
       showMsg("err", "السلة فاضية. ضيف المنتج الأول وبعدين أكد الطلب.");
-      document.getElementById("cart").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
 
