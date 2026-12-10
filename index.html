@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زمرد | منتجات مختارة</title>
+<meta name="description" content="زمرد — منتجات عناية شخصية وأدوات منزلية مختارة. للطلب ابعتلنا رسالة على انستجرام أو تيك توك.">
+<meta name="theme-color" content="#0b4a3a">
+<meta property="og:title" content="زمرد | منتجات مختارة">
+<meta property="og:description" content="منتجات عناية شخصية وأدوات منزلية مختارة. للطلب على انستجرام أو تيك توك.">
+<meta property="og:image" content="pedicure-kit.webp">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --emerald:#0b4a3a;
+    --emerald-2:#10604a;
+    --cream:#faf5ea;
+    --cream-2:#f3ead8;
+    --gold:#c8a24a;
+    --ink:#152620;
+    --muted:#5d6f66;
+    --line:rgba(11,74,58,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+  /* header */
+  .top{
+    background:var(--emerald);
+    color:#fff;
+    border-bottom:3px solid var(--gold);
+  }
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .brand .mark{font-size:26px;font-weight:800;letter-spacing:1px;color:var(--gold)}
+  .brand .sub{font-size:12px;color:rgba(255,255,255,.72);letter-spacing:2px}
+  .top .mini{
+    font-size:13px;text-decoration:none;color:#0b4a3a;background:var(--gold);
+    padding:7px 14px;border-radius:999px;font-weight:600;white-space:nowrap;
+  }
+
+  /* hero */
+  .hero{
+    background:linear-gradient(160deg,var(--emerald) 0%,var(--emerald-2) 100%);
+    color:#fff;padding:34px 0 30px;
+  }
+  .hero h1{margin:0 0 10px;font-size:26px;line-height:1.45;font-weight:800}
+  .hero h1 span{color:var(--gold)}
+  .hero p{margin:0;font-size:15px;color:rgba(255,255,255,.82);max-width:44ch}
+  .rule{width:56px;height:3px;background:var(--gold);border-radius:3px;margin:0 0 16px}
+
+  /* section head */
+  .sec-head{display:flex;align-items:center;gap:12px;margin:30px 0 16px}
+  .sec-head h2{margin:0;font-size:19px;font-weight:800;color:var(--emerald)}
+  .sec-head .line{flex:1;height:1px;background:var(--line)}
+
+  /* products */
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:0 6px 20px rgba(11,74,58,.06);
+    display:flex;flex-direction:column;
+  }
+  .shot{
+    position:relative;background:#fff;border-bottom:1px solid var(--line);
+    aspect-ratio:1/1;display:block;
+  }
+  .shot img{width:100%;height:100%;object-fit:contain;display:block;padding:14px}
+  .badge{
+    position:absolute;top:12px;inset-inline-start:12px;
+    background:var(--emerald);color:#fff;font-size:11px;font-weight:600;
+    padding:4px 10px;border-radius:999px;letter-spacing:.5px;
+  }
+  .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .body h3{margin:0;font-size:16px;font-weight:700;line-height:1.6}
+  .body .desc{margin:0;font-size:13.5px;color:var(--muted);line-height:1.65}
+  .price-row{display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:6px}
+  .price{font-size:26px;font-weight:800;color:var(--emerald);line-height:1}
+  .cur{font-size:14px;color:var(--muted);font-weight:600}
+  .btn{
+    display:block;text-align:center;text-decoration:none;font-weight:700;font-size:15px;
+    padding:13px 16px;border-radius:12px;border:0;cursor:pointer;
+  }
+  .btn-main{background:var(--emerald);color:#fff}
+  .btn-main:active{background:var(--emerald-2)}
+  .btn-gold{background:var(--gold);color:#0b2e25}
+
+  /* order */
+  .order{
+    margin:34px 0 0;background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:26px 20px;text-align:center;box-shadow:0 6px 20px rgba(11,74,58,.06);
+  }
+  .order h2{margin:0 0 8px;font-size:20px;font-weight:800;color:var(--emerald)}
+  .order p{margin:0 auto 18px;font-size:14.5px;color:var(--muted);max-width:36ch}
+  .order-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:420px){.order-btns{grid-template-columns:1fr}}
+  .order-btns .btn{display:flex;align-items:center;justify-content:center;gap:8px}
+  .order-btns svg{width:18px;height:18px;flex:none}
+
+  /* footer */
+  footer{margin-top:34px;padding:26px 0 34px;border-top:1px solid var(--line);text-align:center}
+  footer .mark{font-size:20px;font-weight:800;color:var(--emerald)}
+  footer .tag{font-size:12.5px;color:var(--muted);margin-top:2px}
+  footer .note{font-size:11.5px;color:var(--muted);opacity:.8;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark">زمرد</span>
+      <span class="sub">ZOMOROD</span>
+    </a>
+    <a class="mini" href="#order">اطلب دلوقتي</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h1>منتجات <span>مختارة</span> للعناية والبيت</h1>
+      <p>بنختار المنتجات واحدة واحدة، ونعرضها هنا بسعرها. عايز تطلب؟ ابعتلنا رسالة على انستجرام أو تيك توك.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>المنتجات</h2>
+      <span class="line"></span>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="pedicure-kit.webp" aria-label="طقم العناية بالقدم والأظافر من أليز">
+          <img src="pedicure-kit.webp" alt="طقم العناية بالقدم والأظافر من أليز" width="700" height="700" loading="eager">
+          <span class="badge">جديد</span>
+        </a>
+        <div class="body">
+          <h3>طقم العناية بالقدم والأظافر من أليز</h3>
+          <p class="desc">جهاز كهربائي للعناية بالأظافر والجلد، مع ٧ رؤوس قابلة للتغيير و١٥ سرعة وشاحن.</p>
+          <div class="price-row">
+            <span class="price">٥٥٩</span>
+            <span class="cur">جنيه</span>
+          </div>
+          <a class="btn btn-main" href="#order">اطلب دلوقتي</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="blender.jpg" aria-label="خلاط يدوي Arion 900 وات">
+          <img src="blender.jpg" alt="خلاط يدوي Arion 900 وات" width="680" height="680" loading="lazy">
+          <span class="badge">جديد</span>
+        </a>
+        <div class="body">
+          <h3>خلاط يدوي Arion ٩٠٠ وات — موديل AR-1-IN-1</h3>
+          <p class="desc">خلاط يدوي بقوة ٩٠٠ وات، جسم ستانلس ستيل.</p>
+          <div class="price-row">
+            <span class="price">١٤٠٠</span>
+            <span class="cur">جنيه</span>
+          </div>
+          <a class="btn btn-main" href="#order">اطلب دلوقتي</a>
+        </div>
+      </article>
+
+    </div>
+
+    <section class="order" id="order">
+      <h2>للطلب</h2>
+      <p>ابعتلنا رسالة على انستجرام أو تيك توك، وقولنا المنتج اللي عاجبك وهنرد عليك.</p>
+      <div class="order-btns">
+        <a class="btn btn-main" href="https://www.instagram.com/zomorod.eg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          انستجرام
+        </a>
+        <a class="btn btn-gold" href="https://www.tiktok.com/@zomorod.eg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3h-2.7v11.4a2.4 2.4 0 1 1-1.9-2.35V9.3a5.2 5.2 0 1 0 4.6 5.16V8.9a6.2 6.2 0 0 0 3.5 1.1V7.3a3.6 3.6 0 0 1-3.5-3.6V3z"/></svg>
+          تيك توك
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">زمرد</div>
+    <div class="tag">منتجات مختارة، بسعرها</div>
+    <div class="note">الأسعار بالجنيه المصري</div>
+  </div>
+</footer>
+
+</body>
+</html>
