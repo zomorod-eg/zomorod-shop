@@ -301,7 +301,7 @@
 
     <div class="grid">
 
-      <article class="card">
+      <article class="card" data-id="alizz-kit">
         <a class="shot" href="images/product-1.jpg" aria-label="طقم العناية بالقدم والأظافر من أليز">
           <img src="images/product-1.jpg" alt="طقم العناية بالقدم والأظافر من أليز" width="640" height="640" loading="eager">
           <span class="badge">جديد</span>
@@ -315,11 +315,33 @@
           </div>
           <div class="buy-row">
             <div class="qty" role="group" aria-label="الكمية">
-              <button type="button" id="minus" aria-label="تقليل الكمية">−</button>
-              <span class="val" id="pickQty">1</span>
-              <button type="button" id="plus" aria-label="زيادة الكمية">+</button>
+              <button type="button" class="minus" aria-label="تقليل الكمية">−</button>
+              <span class="val">1</span>
+              <button type="button" class="plus" aria-label="زيادة الكمية">+</button>
             </div>
-            <button class="btn btn-main" type="button" id="addToCart">أضف إلى السلة</button>
+            <button class="btn btn-main" type="button" data-add>أضف إلى السلة</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="sheglam-lip-plumper">
+        <a class="shot" href="images/product-2.jpg" aria-label="ملمع شفايف شيجلام بولد بوستر - توفي كيس">
+          <img src="images/product-2.jpg" alt="ملمع شفايف شيجلام بولد بوستر - توفي كيس" width="640" height="640" loading="lazy">
+        </a>
+        <div class="body">
+          <h3>ملمع شفايف شيجلام بولد بوستر - توفي كيس</h3>
+          <p class="desc">ملمع شفايف بلمعة طبيعية من أول مرة، بفرشاة إسفنجية ناعمة، ترطيب عميق وإحساس خفيف على الشفايف للاستخدام اليومي.</p>
+          <div class="price-row">
+            <span class="price">325</span>
+            <span class="cur">جنيه</span>
+          </div>
+          <div class="buy-row">
+            <div class="qty" role="group" aria-label="الكمية">
+              <button type="button" class="minus" aria-label="تقليل الكمية">−</button>
+              <span class="val">1</span>
+              <button type="button" class="plus" aria-label="زيادة الكمية">+</button>
+            </div>
+            <button class="btn btn-main" type="button" data-add>أضف إلى السلة</button>
           </div>
         </div>
       </article>
@@ -441,18 +463,14 @@
   var CART_KEY = "zomorod_cart_v1";
 
   var PRODUCTS = {
-    "alizz-kit": { name: "طقم العناية بالقدم والأظافر من أليز", price: 559 }
+    "alizz-kit": { name: "طقم العناية بالقدم والأظافر من أليز", price: 559 },
+    "sheglam-lip-plumper": { name: "ملمع شفايف شيجلام بولد بوستر - توفي كيس", price: 325 }
   };
 
-  var pickQty = 1;
   var cart = loadCart();
 
   var el = {
     count: document.getElementById("cartCount"),
-    pickQty: document.getElementById("pickQty"),
-    plus: document.getElementById("plus"),
-    minus: document.getElementById("minus"),
-    add: document.getElementById("addToCart"),
     fab: document.getElementById("cartFab"),
     mini: document.getElementById("miniCart"),
     miniCount: document.getElementById("miniCount"),
@@ -649,16 +667,45 @@
     }
   }
 
-  function addToCart(){
+  function addToCart(id, qty){
     var found = null;
-    for (var i = 0; i < cart.length; i++){ if (cart[i].id === "alizz-kit") found = cart[i]; }
-    if (found) { found.qty = Math.min(99, found.qty + pickQty); }
-    else { cart.push({ id: "alizz-kit", qty: Math.min(99, pickQty) }); }
-    pickQty = 1;
-    el.pickQty.textContent = "1";
+    for (var i = 0; i < cart.length; i++){ if (cart[i].id === id) found = cart[i]; }
+    if (found) { found.qty = Math.min(99, found.qty + qty); }
+    else { cart.push({ id: id, qty: Math.min(99, qty) }); }
     saveCart();
     render();
     flashMini();
+  }
+
+  function wireCard(card){
+    var id = card.getAttribute("data-id");
+    var val = card.querySelector(".val");
+    var plus = card.querySelector(".plus");
+    var minus = card.querySelector(".minus");
+    var add = card.querySelector("[data-add]");
+    card._pick = 1;
+    plus.addEventListener("click", function(){
+      card._pick = Math.min(99, card._pick + 1);
+      val.textContent = String(card._pick);
+    });
+    minus.addEventListener("click", function(){
+      card._pick = Math.max(1, card._pick - 1);
+      val.textContent = String(card._pick);
+    });
+    add.addEventListener("click", function(){
+      addToCart(id, card._pick);
+      card._pick = 1;
+      val.textContent = "1";
+    });
+  }
+
+  function resetPickers(){
+    var all = document.querySelectorAll(".card[data-id]");
+    for (var i = 0; i < all.length; i++){
+      all[i]._pick = 1;
+      var v = all[i].querySelector(".val");
+      if (v) v.textContent = "1";
+    }
   }
 
   function showMsg(kind, text){
@@ -678,17 +725,8 @@
     }).join("\n");
   }
 
-  el.plus.addEventListener("click", function(){
-    pickQty = Math.min(99, pickQty + 1);
-    el.pickQty.textContent = String(pickQty);
-  });
-
-  el.minus.addEventListener("click", function(){
-    pickQty = Math.max(1, pickQty - 1);
-    el.pickQty.textContent = String(pickQty);
-  });
-
-  el.add.addEventListener("click", addToCart);
+  var cards = document.querySelectorAll(".card[data-id]");
+  for (var ci = 0; ci < cards.length; ci++){ wireCard(cards[ci]); }
   el.fab.addEventListener("click", function(){ openSheet(el.cartSheet); });
   el.mini.addEventListener("click", function(){ openSheet(el.cartSheet); });
   el.mini.addEventListener("keydown", function(ev){
@@ -769,8 +807,7 @@
       saveCart();
       render();
       el.form.reset();
-      pickQty = 1;
-      el.pickQty.textContent = "1";
+      resetPickers();
       showMsg("ok", "تم تأكيد طلبك، انتظر الرد عليك");
       el.msg.scrollIntoView({ behavior: "smooth", block: "center" });
     }).catch(function(){
